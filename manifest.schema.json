@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/design-iterator/manifest.schema.json",
+  "title": "design-iterator manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target_type",
+    "created_at",
+    "original_target_path",
+    "promotion_fallback",
+    "retry_limit",
+    "retries_used",
+    "design_temperature",
+    "preview_strategy",
+    "iterations",
+    "selection",
+    "feedback_history"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "target_type": {
+      "enum": ["page", "source_file"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "original_target_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\\\]*$"
+    },
+    "promotion_fallback": {
+      "type": "string",
+      "default": "../../"
+    },
+    "retry_limit": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2
+    },
+    "retries_used": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "design_temperature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current", "schedule", "decay"],
+      "properties": {
+        "current": {
+          "enum": ["high", "medium", "low"]
+        },
+        "schedule": {
+          "type": "array",
+          "prefixItems": [
+            { "const": "high" },
+            { "const": "medium" },
+            { "const": "low" }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "decay": {
+          "const": "lower after each feedback/retry cycle"
+        }
+      }
+    },
+    "preview_strategy": {
+      "enum": ["page-preview", "custom-preview", "source-only"]
+    },
+    "iterations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "artifact_path"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+          "label": { "type": "string", "minLength": 1 },
+          "artifact_path": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]*$" },
+          "entry_path": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]*$" },
+          "support_paths": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]*$" }
+          },
+          "preview_path": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]*$" }
+        }
+      }
+    },
+    "selection": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[1-9][0-9]*$" }
+      ]
+    },
+    "feedback_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "feedback", "retries_used_after", "design_temperature_after"],
+        "properties": {
+          "at": { "type": "string", "format": "date-time" },
+          "feedback": { "type": "string", "minLength": 1 },
+          "retries_used_after": { "type": "integer", "minimum": 0 },
+          "design_temperature_after": { "enum": ["high", "medium", "low"] }
+        }
+      }
+    }
+  }
+}

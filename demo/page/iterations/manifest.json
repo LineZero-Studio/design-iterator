@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "target_type": "page",
+  "created_at": "2026-05-02T00:00:00Z",
+  "original_target_path": "app/page.html",
+  "promotion_fallback": "../../",
+  "retry_limit": 2,
+  "retries_used": 0,
+  "design_temperature": {
+    "current": "high",
+    "schedule": ["high", "medium", "low"],
+    "decay": "lower after each feedback/retry cycle"
+  },
+  "preview_strategy": "page-preview",
+  "iterations": [
+    {
+      "id": "1",
+      "label": "Editorial launch page",
+      "artifact_path": "demo/page/iterations/1/",
+      "entry_path": "demo/page/iterations/1/index.html",
+      "support_paths": ["demo/page/iterations/1/page.css"],
+      "preview_path": "demo/page/iterations/1/index.html"
+    },
+    {
+      "id": "2",
+      "label": "Operator dashboard page",
+      "artifact_path": "demo/page/iterations/2/",
+      "entry_path": "demo/page/iterations/2/index.html",
+      "support_paths": ["demo/page/iterations/2/page.css"],
+      "preview_path": "demo/page/iterations/2/index.html"
+    },
+    {
+      "id": "3",
+      "label": "Studio brief page",
+      "artifact_path": "demo/page/iterations/3/",
+      "entry_path": "demo/page/iterations/3/index.html",
+      "support_paths": ["demo/page/iterations/3/page.css"],
+      "preview_path": "demo/page/iterations/3/index.html"
+    }
+  ],
+  "selection": null,
+  "feedback_history": [
+    {
+      "at": "2026-05-02T00:00:00Z",
+      "feedback": "Regenerated from SKILL.md after making source artifacts the primary contract.",
+      "retries_used_after": 0,
+      "design_temperature_after": "high"
+    }
+  ]
+}
